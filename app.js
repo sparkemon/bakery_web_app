@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), app=$('#app'), box=$('#alert');
 const RAW='https://raw.githubusercontent.com/sparkemon/bakery_web_app/main/recipes.json';
-const MIN=60000;
+const MIN=60000, VERSION='v3 · recipe editing';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -23,6 +23,13 @@ function short(ms){ // "40 min left"
 }
 const mins=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:NaN};
 
+function updateBanner(){
+  if($('#upd'))return;
+  const d=document.createElement('div');d.id='upd';
+  d.innerHTML='New version ready <button>Reload</button>';
+  d.querySelector('button').onclick=()=>location.reload();
+  document.body.appendChild(d);
+}
 // ---------- data ----------
 async function init(){
   if(!recipes){
@@ -30,7 +37,14 @@ async function init(){
     catch{recipes=[]}
   }
   route();setInterval(tick,1000);
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const f=document.createElement('footer');f.className='ver';f.textContent='Bakery '+VERSION;document.body.appendChild(f);
+  if('serviceWorker'in navigator){
+    const had=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)updateBanner()});
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+      r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()});
+    }).catch(()=>{});
+  }
 }
 
 // ---------- sessions ----------

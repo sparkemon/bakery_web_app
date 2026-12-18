@@ -33,3 +33,5 @@ ol,ul{padding-left:22px}li{margin:6px 0}
 pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .add{color:#2e8b57}.rem{color:var(--warn)}
 textarea{width:100%;font-family:inherit}.stp input{margin:4px 0}.stp .row button{flex:0 0 auto;min-width:44px}
+.ver{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+#upd{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--accent);color:var(--on);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}#upd button{background:var(--on);color:var(--accent);border:0;min-height:38px}
