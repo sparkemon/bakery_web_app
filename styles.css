@@ -16,7 +16,7 @@ button.primary{background:var(--accent);color:var(--on);border-color:var(--accen
 button.danger{color:var(--warn)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
 .row>*{flex:1}
-input{font:inherit;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);min-width:0;width:100%}
+input,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);min-width:0;width:100%}
 ol,ul{padding-left:22px}li{margin:6px 0}
 .big{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
 .mid{font-size:26px;text-align:center;font-variant-numeric:tabular-nums}
@@ -26,9 +26,10 @@ ol,ul{padding-left:22px}li{margin:6px 0}
 #alert{position:fixed;inset:0;background:var(--accent);color:var(--on);z-index:50;padding:24px;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:10px;animation:pulse 1s infinite alternate}
 #alert[hidden]{display:none}
 #alert button{background:var(--on);color:var(--accent);border:0;font-weight:700}
-#alert input{color:#000}
+#alert input,textarea{color:#000}
 #alert h1{font-size:34px;text-align:center}
 #alert .photo{border-color:var(--on);color:var(--on)}
 @keyframes pulse{to{filter:brightness(1.15)}}
 pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
 .add{color:#2e8b57}.rem{color:var(--warn)}
+textarea{width:100%;font-family:inherit}.stp input{margin:4px 0}.stp .row button{flex:0 0 auto;min-width:44px}

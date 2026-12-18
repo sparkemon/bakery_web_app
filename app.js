@@ -126,6 +126,7 @@ function route(){
   const [_,p,id]=location.hash.split('/');
   if(!box.hidden&&!box.querySelector('#ad,#sv'))hideAlert();
   if(p==='recipe')viewRecipe(id);
+  else if(p==='edit')viewEdit(id);
   else if(p==='session')viewSession(id);
   else if(p==='compare')viewCompare();
   else viewHome();
@@ -139,7 +140,7 @@ function viewHome(){
     const st=s.steps[s.step];
     return `<a class="card running" href="#/session/${s.id}"><b>${esc(s.name)}</b> · ${esc(st.name)} · ${st.minutes&&s.stepEnd?`<span data-end="${s.stepEnd}" data-mode="short"></span>`:'no timer'}</a>`}).join(''):'')
   +`<h2>Recipes</h2>`+recipes.map(r=>`<a class="card" href="#/recipe/${r.id}"><b>${esc(r.emoji||'🍞')} ${esc(r.name)}</b><br><span class="muted">${r.steps.length} steps · ${short(totalMs(r))}</span></a>`).join('')
-  +(recipes.length?'':'<p class="muted">No recipes yet.</p>');
+  +(recipes.length?'':'<p class="muted">No recipes yet.</p>')+`<a class="card" href="#/edit/new" style="text-align:center">+ Add my own recipe</a>`;
 }
 
 function viewRecipe(id){
@@ -147,9 +148,51 @@ function viewRecipe(id){
   app.innerHTML=`<a href="#/" class="small">← Back</a><h1>${esc(r.emoji||'')} ${esc(r.name)}</h1>
   <p class="muted">Total: ${short(totalMs(r))}</p>
   <button class="primary" id="go" style="width:100%">▶ Start cooking</button>
+  <div class="row"><button id="ed">✏️ Edit</button><button class="danger" id="del">🗑 Delete</button></div>
   <h2>Ingredients</h2><ul>${(r.ingredients||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
   <h2>Steps</h2><ol>${r.steps.map(s=>`<li><b>${esc(s.name)}</b>${s.minutes?` · ${short(s.minutes*MIN)}`:''}<br><span class="muted">${esc(s.note)}</span></li>`).join('')}</ol>`;
   $('#go').onclick=()=>startSession(r.id);
+  $('#ed').onclick=()=>{location.hash='#/edit/'+r.id};
+  $('#del').onclick=()=>{if(confirm('Delete '+r.name+'? Running sessions are not affected.')){recipes=recipes.filter(x=>x.id!==r.id);saveR();location.hash='#/'}};
+}
+
+function viewEdit(id){
+  const isNew=id==='new';
+  const r=isNew?{id:'',name:'',emoji:'🍞',ingredients:[],steps:[{name:'',minutes:null,note:''}]}:JSON.parse(JSON.stringify(getR(id)||null));
+  if(!r){location.hash='#/';return}
+  const stepHtml=(x,i)=>`<div class="card stp"><input class="sn" placeholder="Step name" value="${esc(x.name)}">
+   <div class="row"><input class="sm" inputmode="decimal" placeholder="Minutes (optional)" value="${x.minutes??''}"><button class="up">↑</button><button class="dw">↓</button><button class="danger rs">✕</button></div>
+   <input class="sx" placeholder="Note (optional)" value="${esc(x.note)}"></div>`;
+  app.innerHTML=`<a href="#/" class="small">← Cancel</a><h1>${isNew?'New recipe':'Edit recipe'}</h1>
+  <input id="rn" placeholder="Recipe name" value="${esc(r.name)}">
+  <h2>Ingredients (one per line)</h2><textarea id="ri" rows="6">${esc((r.ingredients||[]).join('\n'))}</textarea>
+  <h2>Steps</h2><div id="steps">${r.steps.map(stepHtml).join('')}</div>
+  <button id="addst" style="width:100%">+ Add step</button>
+  <button class="primary" id="sv" style="width:100%;margin-top:12px">Save</button>`;
+  const L=$('#steps');
+  const bind=()=>L.querySelectorAll('.stp').forEach(c=>{
+    c.querySelector('.rs').onclick=()=>c.remove();
+    c.querySelector('.up').onclick=()=>c.previousElementSibling&&c.parentNode.insertBefore(c,c.previousElementSibling);
+    c.querySelector('.dw').onclick=()=>c.nextElementSibling&&c.parentNode.insertBefore(c.nextElementSibling,c);
+  });
+  bind();
+  $('#addst').onclick=()=>{L.insertAdjacentHTML('beforeend',stepHtml({name:'',minutes:null,note:''}));bind()};
+  $('#sv').onclick=()=>{
+    const name=$('#rn').value.trim();
+    if(!name){alert('Please write a recipe name.');return}
+    const steps=[...L.querySelectorAll('.stp')].map(c=>{
+      const m=mins(c.querySelector('.sm').value);
+      return {name:c.querySelector('.sn').value.trim(),minutes:m>0?m:null,note:c.querySelector('.sx').value.trim()};
+    }).filter(x=>x.name);
+    if(!steps.length){alert('Add at least one step with a name.');return}
+    steps.forEach(x=>{if(x.minutes==null)delete x.minutes});
+    r.name=name;r.steps=steps;
+    r.ingredients=$('#ri').value.split('\n').map(x=>x.trim()).filter(Boolean);
+    if(isNew){let b=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'recipe',n=b,i=2;
+      while(getR(n))n=b+'-'+i++;r.id=n;recipes.push(r)}
+    else recipes[recipes.findIndex(x=>x.id===r.id)]=r;
+    saveR();location.hash='#/recipe/'+r.id;
+  };
 }
 
 function viewSession(id){
