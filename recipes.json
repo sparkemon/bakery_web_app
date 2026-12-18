@@ -1,0 +1,32 @@
+{
+  "recipes": [
+    {
+      "id": "bread",
+      "name": "Bread",
+      "emoji": "🍞",
+      "ingredients": ["500 g wheat flour", "320 ml warm water", "10 g salt", "7 g dry yeast", "1 tbsp olive oil"],
+      "steps": [
+        { "name": "Mix", "minutes": 10, "note": "Mix flour, water, yeast and salt. Knead until smooth." },
+        { "name": "First rise", "minutes": 60, "note": "Cover the bowl. Keep it warm. The dough should double." },
+        { "name": "Shape", "minutes": 10, "note": "Press out the air. Shape a loaf and put it in the pan." },
+        { "name": "Second rise", "minutes": 40, "note": "Cover the pan. Wait until the dough is puffy." },
+        { "name": "Bake", "minutes": 35, "note": "Oven at 220 °C. Add a cup of water to the bottom tray for steam." },
+        { "name": "Cool", "minutes": 30, "note": "Cool on a rack. Do not cut it hot." }
+      ]
+    },
+    {
+      "id": "sourdough",
+      "name": "Sourdough",
+      "emoji": "🥖",
+      "ingredients": ["450 g bread flour", "50 g whole wheat flour", "350 ml water", "100 g active starter", "10 g salt"],
+      "steps": [
+        { "name": "Mix and rest", "minutes": 40, "note": "Mix flour and water. Rest. Then add starter and salt." },
+        { "name": "Stretch and fold", "minutes": 120, "note": "Fold the dough 4 times, every 30 min." },
+        { "name": "Bulk rise", "minutes": 180, "note": "Keep it covered at room temperature. Look for bubbles." },
+        { "name": "Shape", "minutes": 15, "note": "Shape a tight round. Put it in a floured basket." },
+        { "name": "Cold proof", "minutes": 720, "note": "Cover and keep in the fridge overnight." },
+        { "name": "Bake", "minutes": 45, "note": "Preheat pot at 240 °C. Score the top. Lid on 25 min, lid off 20 min." }
+      ]
+    }
+  ]
+}

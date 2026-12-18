@@ -1,8 +1,8 @@
 # bakery_web_app
 
-**Test version with sample data.** The real app comes later.
+Bakery timer PWA. Plain HTML, CSS, JS. No build step.
 
 Live: https://sparkemon.github.io/bakery_web_app/
 
-- `products.json` – sample products (fake data)
-- `index.html`, `styles.css`, `app.js` – plain HTML, CSS, JS. No build step.
+- `recipes.json` – default recipes (the "GitHub version")
+- Your working copy is saved on the device. Use **Compare** to check it against GitHub.
